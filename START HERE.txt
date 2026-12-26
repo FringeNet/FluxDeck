@@ -1,0 +1,37 @@
+FLUXDECK 3.0.0    /    WINDOWS x64    /    SOOMFON XF-CN001
+
+For the controller with 15 keys and three side displays. Requires Windows
+10 or 11 x64 and .NET Framework 4.8 or later. No installer is needed.
+
+1. Extract the entire ZIP into a NEW local folder. Keep your previous
+   FluxDeck folder. The executable is unsigned. Use a trusted copy and
+   check the ZIP against the supplied SHA-256 file before opening it.
+2. Quit other deck software, including tray copies. Plug in the deck
+   and open FluxDeck.exe. You can also edit with the deck unplugged.
+3. If prompted, choose your Classic or Neon layout, or Start fresh.
+   If you edited the old Menu.txt, choose that file before selecting
+   Create profile. Only import settings you trust on this Windows account.
+   Your old app and settings stay in place.
+4. When Connected appears, choose Test keys. Press the top left and
+   bottom right keys to light up 01 and 15 in the editor. Choose End test.
+5. Tap a key to open its page. Hold 15 for about a second to go home.
+   Choose Customize to change the menu and Widgets for the side panels.
+
+DEFAULT MENU FOR A NEW PROFILE
+
+01 Sounds      02 Discord     03 Cast        04 Gaming     05 Library
+06 Desktop     07 Browser     08 Favourites  09 Studio     10 Blender
+11 Assistant   12 Media       13 Monitor     14 Play       15 Tools
+
+Cast plays Mara, Atlas and Pip locally. Sounds has 120 pads, 40 voice
+effects and My files. Read User guide.md before trying the live mixer.
+Hiding the window keeps a started mix live. Use Stop mix or Quit.
+
+TO GO BACK
+
+Choose Quit from FluxDeck 3, then launch the previous app from its
+original folder. It still uses its own profile. Keep extended builds for
+any private models or extra sound banks. See User guide.md for backups,
+optional services, live audio checks and the differences between versions.
+
+Source and offline tests    https://github.com/FringeNet/FluxDeck

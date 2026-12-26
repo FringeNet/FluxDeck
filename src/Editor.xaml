@@ -1,0 +1,441 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="FluxDeck 3.0" WindowStartupLocation="CenterScreen" Width="1120" Height="697" MinWidth="875" MinHeight="565"
+    FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Background="#080C1A" Foreground="#F3F4F7" UseLayoutRounding="True"
+    TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Soft" Color="#BFCBDC"/>
+    <SolidColorBrush x:Key="Neon" Color="#29F4FF"/>
+    <SolidColorBrush x:Key="Hot" Color="#FF4EAE"/>
+    <SolidColorBrush x:Key="NeonDim" Color="#123447"/>
+    <SolidColorBrush x:Key="Line" Color="#167895"/>
+    <SolidColorBrush x:Key="Pane" Color="#11182C"/>
+    <SolidColorBrush x:Key="Deck" Color="#101520"/>
+    <SolidColorBrush x:Key="Wallpaper" Color="#0E1119"/>
+    <SolidColorBrush x:Key="PanelRim" Color="#4AFFFFFF"/>
+    <LinearGradientBrush x:Key="GlassEdge" StartPoint="0.08,0" EndPoint="0.62,1">
+      <GradientStop Color="#66FFFFFF" Offset="0"/>
+      <GradientStop Color="#24FFFFFF" Offset="0.48"/>
+      <GradientStop Color="#31FFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlassFill" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#32FFFFFF" Offset="0"/>
+      <GradientStop Color="#1CFFFFFF" Offset="0.28"/>
+      <GradientStop Color="#15FFFFFF" Offset="0.88"/>
+      <GradientStop Color="#1BFFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource GlassFill}"/>
+      <Setter Property="Foreground" Value="#F5F8FF"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GlassEdge}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform><ScaleTransform x:Name="PressScale"/></Grid.RenderTransform>
+              <Border x:Name="Frame" CornerRadius="13" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Light" Background="#21FFFFFF" IsHitTestVisible="False" CornerRadius="13" Opacity="0"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="Light" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.11"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="Light" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Neon}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Frame" Property="Opacity" Value=".8"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To=".97" Duration="0:0:0.065"/>
+                  <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To=".97" Duration="0:0:0.065"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14" DecelerationRatio="1"/>
+                  <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14" DecelerationRatio="1"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".48"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#71060D18"/>
+      <Setter Property="Foreground" Value="#F2F5FB"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource Neon}"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource Neon}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="10,0"/>
+      <Setter Property="BorderBrush" Value="#34FFFFFF"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="11" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Neon}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="#F2F4F9"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="B" Background="Transparent" CornerRadius="8" Padding="10,7"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource NeonDim}"/></Trigger>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="B" Property="Background" Value="#3F82BCF0"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="MaxDropDownHeight" Value="314"/>
+      <Setter Property="Foreground" Value="#F2F4F9"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="DropFrame" Background="#71060D18" BorderBrush="#36FFFFFF" CornerRadius="11" BorderThickness="1">
+                      <Path HorizontalAlignment="Right" VerticalAlignment="Center" Data="M0 0 L4 -3 L8 0 M0 4 L4 7 L8 4" Stroke="#DFE7F5" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,13,0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="DropFrame" Property="BorderBrush" Value="{DynamicResource Neon}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="11,0,30,0" IsHitTestVisible="False" VerticalAlignment="Center"/>
+              <Border x:Name="FocusRing" IsHitTestVisible="False" BorderThickness="1.5" CornerRadius="11" BorderBrush="{DynamicResource Neon}" Visibility="Collapsed"/>
+              <Popup x:Name="PART_Popup" PopupAnimation="Fade" AllowsTransparency="True" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
+                <Border Background="#FB222632" BorderBrush="#49FFFFFF" BorderThickness="1" CornerRadius="13" Padding="5" Margin="0,3" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#D8E0ED"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Margin" Value="1,13,0,5"/>
+    </Style>
+    <Style x:Key="TextButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#D8DFEF"/>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="11"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Border Background="{TemplateBinding Background}">
+              <Track Name="PART_Track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Name="LineBack" Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#6BD3DEF3" Margin="2" CornerRadius="4"/></ControlTemplate></Thumb.Template></Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Name="LineForward" Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                </Track.IncreaseRepeatButton>
+              </Track>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Orientation" Value="Horizontal">
+                <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+                <Setter TargetName="LineBack" Property="Command" Value="ScrollBar.PageLeftCommand"/>
+                <Setter TargetName="LineForward" Property="Command" Value="ScrollBar.PageRightCommand"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="11"/></Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#151D33"/><Setter Property="Foreground" Value="#F4F6F9"/><Setter Property="Padding" Value="9,5"/>
+    </Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+    <Grid Name="Root" Width="1104" Height="656" Background="{DynamicResource Wallpaper}">
+      <Grid.RowDefinitions><RowDefinition Height="86"/><RowDefinition Height="*"/><RowDefinition Height="51"/></Grid.RowDefinitions>
+      <Grid ClipToBounds="True">
+        <Image Name="City" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Border Background="#3A080C16" BorderBrush="#1EFFFFFF" BorderThickness="0,0,0,1" IsHitTestVisible="False"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="26,0,0,0">
+          <Image Name="Logo" Width="45" Height="45" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Margin="12,0,0,2" VerticalAlignment="Center">
+            <TextBlock FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" Foreground="#FAFBFF">FluxDeck</TextBlock>
+            <StackPanel Orientation="Horizontal" Margin="2,2,0,0">
+              <Ellipse Name="StateDot" Width="7" Height="7" Fill="#FFCB55"/>
+              <TextBlock Name="StateLabel" Text="Connecting" VerticalAlignment="Center" Margin="6,0,6,0" FontSize="12" FontWeight="SemiBold" Foreground="#E1EBFF"/>
+              <TextBlock Text="·  CN001" Foreground="#BDCADE" VerticalAlignment="Center" FontSize="12"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,26,0">
+          <TextBlock Text="Theme" Foreground="#DFE9F9" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,9,0"/>
+          <ComboBox Name="Theme" Width="135" ToolTip="Change the editor and deck palette" AutomationProperties.Name="Theme"/>
+          <TextBlock Text="Icons" Foreground="#DFE9F9" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="18,0,9,0"/>
+          <ComboBox Name="IconStyle" Width="94" ToolTip="Choose a style for the key icons" AutomationProperties.Name="Icon style"/>
+          <Button Name="Motion" Height="36" MinWidth="94" Padding="10,0" ToolTip="Animate the app icons on your deck and in the editor" Margin="10,0,0,0">Motion on</Button>
+          <Border Width="1" Height="25" Margin="17,0" Background="#31FFFFFF" CornerRadius="1"/>
+          <Button Name="VoiceMix" Height="36" Padding="14,0" ToolTip="Mix your mic and soundboard for Discord or game chat" Background="{DynamicResource NeonDim}" BorderBrush="{DynamicResource Line}">
+            <StackPanel Orientation="Horizontal"><Path Data="M0 5 V11 M4 2 V14 M8 0 V16 M12 4 V12 M16 6 V10" Stroke="{DynamicResource Neon}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock Name="VoiceState" Text="Voice mixer" Foreground="{DynamicResource Neon}"/></StackPanel>
+          </Button>
+          <Button Name="Test" ToolTip="Highlight physical presses without running actions" Margin="10,0" Height="36">
+            <StackPanel Orientation="Horizontal"><Path Data="M2 1 H14 Q16 1 16 3 V11 Q16 13 14 13 H2 Q0 13 0 11 V3 Q0 1 2 1 M3 5 H5 M7 5 H9 M11 5 H13 M3 9 H13" Stroke="#DCE9F9" StrokeThickness="1.4" VerticalAlignment="Center" Margin="0,0,9,0"/><TextBlock Name="TestTitle" Text="Test keys"/></StackPanel>
+          </Button>
+          <Button Name="Tray" ToolTip="Hide to tray and keep your deck running" AutomationProperties.Name="Hide to tray" Width="39" Height="36" Padding="0">
+            <Path Data="M1 8 V14 Q1 16 3 16 H15 Q17 16 17 14 V8 M9 0 V11 M5 7 L9 11 13 7" Stroke="#EEF4FF" StrokeThickness="1.55" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="26,16,26,11">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="716"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition Height="13"/><RowDefinition Height="378"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Name="MenuKey" Padding="16,0" Height="36" Background="{DynamicResource NeonDim}" Foreground="{DynamicResource Neon}" BorderBrush="{DynamicResource Line}">
+              <StackPanel Orientation="Horizontal"><Path Data="M0 0 H5 V5 H0 Z M8 0 H13 V5 H8 Z M0 8 H5 V13 H0 Z M8 8 H13 V13 H8 Z" Stroke="{DynamicResource Neon}" StrokeThickness="1.4" Margin="0,0,9,0" VerticalAlignment="Center"/><TextBlock Text="Menu"/></StackPanel>
+            </Button>
+            <ComboBox Name="Pages" Width="164" Margin="10,0,14,0" ToolTip="Open any page"/>
+            <Button Name="Auto" Height="36" Padding="11,0" ToolTip="Switch layouts when the active application changes">Auto off</Button>
+            <Button Name="Games" Height="36" Padding="11,0" Margin="6,0,0,0" ToolTip="Choose game executables for auto switching and Rage Quit">Games…</Button>
+          </StackPanel>
+          <TextBlock Name="Hint" Text="Select to edit  ·  Drag to swap" MaxWidth="232" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{StaticResource Soft}" HorizontalAlignment="Right" Margin="0,0,2,0"/>
+          <Border Grid.Row="2" CornerRadius="27" Background="{DynamicResource Deck}" BorderBrush="{DynamicResource PanelRim}" BorderThickness="1" IsHitTestVisible="False">
+            <Border.Effect><DropShadowEffect ShadowDepth="7" BlurRadius="24" Direction="270" Opacity=".24" Color="#00030C"/></Border.Effect>
+          </Border>
+          <Border Grid.Row="2" Padding="14">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="580"/><ColumnDefinition Width="*"/><ColumnDefinition Width="82"/></Grid.ColumnDefinitions>
+              <UniformGrid Name="Keys" RenderTransformOrigin=".5,.5" Columns="5" Rows="3" Height="348">
+                <UniformGrid.Resources>
+                  <Style TargetType="Button">
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                          <Grid RenderTransformOrigin=".5,.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="KeyScale"/></Grid.RenderTransform>
+                            <Border x:Name="Halo" CornerRadius="23" Padding="{TemplateBinding Padding}"
+                              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                              <ContentPresenter VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+                            </Border>
+                          </Grid>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                              <Setter TargetName="Halo" Property="BorderBrush" Value="#BAFFFFFF"/>
+                              <Setter TargetName="Halo" Property="Background" Value="#12FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Halo" Property="BorderBrush" Value="White"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                              <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="KeyScale" Storyboard.TargetProperty="ScaleX" To=".945" Duration="0:0:0.065"/>
+                                <DoubleAnimation Storyboard.TargetName="KeyScale" Storyboard.TargetProperty="ScaleY" To=".945" Duration="0:0:0.065"/>
+                              </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                              <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="KeyScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.14" DecelerationRatio="1"/>
+                                <DoubleAnimation Storyboard.TargetName="KeyScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.14" DecelerationRatio="1"/>
+                              </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </UniformGrid.Resources>
+              </UniformGrid>
+              <Border Grid.Column="1" Width="1" Background="#32FFFFFF" Margin="0,11"/>
+              <Border Grid.Column="2" Background="#5B050A16" CornerRadius="18" Margin="0,4">
+                <UniformGrid Rows="3" Columns="1">
+                  <Image Name="Clock" ToolTip="Local time" RenderOptions.BitmapScalingMode="HighQuality"/>
+                  <Image Name="Volume" ToolTip="Windows default output" RenderOptions.BitmapScalingMode="HighQuality"/>
+                  <Image Name="Mic" ToolTip="Mute state of the default Windows input" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </UniformGrid>
+              </Border>
+            </Grid>
+          </Border>
+          <Grid Grid.Row="3" Margin="1,8,1,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="296"/><ColumnDefinition Width="75"/><ColumnDefinition Width="110"/>
+              <ColumnDefinition Width="112"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Path Data="M4 8 A4 4 0 1 1 12 8 A4 4 0 1 1 4 8 M8 0 V2 M8 14 V16 M0 8 H2 M14 8 H16 M2 2 L3.6 3.6 M12.4 12.4 L14 14 M2 14 L3.6 12.4 M12.4 3.6 L14 2" Stroke="{DynamicResource Neon}" StrokeThickness="1.45" VerticalAlignment="Center"/>
+              <TextBlock Text="Brightness" VerticalAlignment="Center" Margin="9,0,13,0" Foreground="#D8DEEA"/>
+              <Slider Name="Light" Minimum="5" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Width="119" VerticalAlignment="Center" Cursor="Hand">
+                <Slider.Template>
+                  <ControlTemplate TargetType="Slider">
+                    <Grid Height="22">
+                      <Border Height="5" Background="#35F5FAFF" CornerRadius="2.5" VerticalAlignment="Center"/>
+                      <Track x:Name="PART_Track">
+                        <Track.DecreaseRepeatButton>
+                          <RepeatButton Command="Slider.DecreaseLarge">
+                            <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="5" CornerRadius="2.5" Background="{DynamicResource Neon}"/></Grid></ControlTemplate></RepeatButton.Template>
+                          </RepeatButton>
+                        </Track.DecreaseRepeatButton>
+                        <Track.Thumb><Thumb Width="17"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Width="17" Height="17" Fill="#F5FAFE" Stroke="#CCD8E8" StrokeThickness="1"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+                        <Track.IncreaseRepeatButton>
+                          <RepeatButton Command="Slider.IncreaseLarge">
+                            <RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"/></ControlTemplate></RepeatButton.Template>
+                          </RepeatButton>
+                        </Track.IncreaseRepeatButton>
+                      </Track>
+                    </Grid>
+                  </ControlTemplate>
+                </Slider.Template>
+              </Slider>
+              <TextBlock Name="Percent" Margin="10,0,0,0" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Soft}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button Name="FPS" Grid.Column="1" HorizontalAlignment="Left" Height="33" VerticalAlignment="Center" Padding="8,4" ToolTip="Open the live frame rate display">
+              <StackPanel Orientation="Horizontal"><Path Data="M0 8 H5 L8 1 11 13 14 6 H19" Stroke="{DynamicResource Hot}" StrokeThickness="1.7" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="FPS"/></StackPanel>
+            </Button>
+            <Button Name="Widgets" Grid.Column="2" Height="33" Padding="10,0" HorizontalAlignment="Left" VerticalAlignment="Center" ToolTip="Customise the three side displays">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="M0 1 Q0 0 1 0 H4 Q5 0 5 1 V13 Q5 14 4 14 H1 Q0 14 0 13 Z M8 1 Q8 0 9 0 H13 Q14 0 14 1 V5 Q14 6 13 6 H9 Q8 6 8 5 Z M8 10 Q8 9 9 9 H13 Q14 9 14 10 V13 Q14 14 13 14 H9 Q8 14 8 13 Z" Stroke="{DynamicResource Neon}" StrokeThickness="1.3" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                <TextBlock Text="Widgets"/>
+              </StackPanel>
+            </Button>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Button Name="StripLeft" Padding="0" Height="29" Width="29" Foreground="{DynamicResource Neon}" ToolTip="Move the three readouts left by one pixel" AutomationProperties.Name="Move strip left">←</Button>
+              <TextBlock Name="StripValue" VerticalAlignment="Center" Foreground="{StaticResource Soft}" FontFamily="Consolas" FontSize="13" TextAlignment="Center" Width="51" ToolTip="Horizontal offset of the side displays in pixels"/>
+              <Button Name="StripRight" Padding="0" Height="29" Width="29" Foreground="{DynamicResource Neon}" ToolTip="Move the three readouts right by one pixel" AutomationProperties.Name="Move strip right">→</Button>
+            </StackPanel>
+            <Button Name="Refresh" Grid.Column="4" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="11,0" Height="33" ToolTip="Resend all 18 LCD images">
+              <StackPanel Orientation="Horizontal"><Path Data="M14 6 A6.5 6.5 0 1 0 13 12 M14 1 V6 H9" Stroke="{DynamicResource Neon}" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="Refresh"/></StackPanel>
+            </Button>
+          </Grid>
+        </Grid>
+        <Border Grid.Column="2" Name="KeyEditor" CornerRadius="24" Background="{DynamicResource Pane}" BorderThickness="1" BorderBrush="{DynamicResource PanelRim}" Padding="21,16,21,19">
+          <Grid>
+            <StackPanel>
+              <Grid Height="34">
+                <TextBlock Name="KeyName" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <TextBlock Name="Unsaved" Text="Unsaved" VerticalAlignment="Center" Foreground="#FFD18D" HorizontalAlignment="Right" FontSize="13" Visibility="Hidden"/>
+              </Grid>
+              <TextBlock Text="Key label" Style="{StaticResource Label}"/>
+              <TextBox Name="Caption" MaxLength="14"/>
+              <TextBlock Text="Action" Style="{StaticResource Label}"/>
+              <ComboBox Name="Kind"/>
+              <StackPanel Name="DestinationBox" Visibility="Collapsed">
+                <TextBlock Text="Destination" Style="{StaticResource Label}"/>
+                <ComboBox Name="Destination"/>
+              </StackPanel>
+              <StackPanel Name="TargetBox">
+                <TextBlock Name="TargetTitle" Style="{StaticResource Label}"/>
+                <DockPanel>
+                  <Button Name="Choose" DockPanel.Dock="Right" Padding="11,0" Margin="6,0,0,0">Browse</Button>
+                  <Grid>
+                    <TextBox Name="Target" MaxLength="1024"/>
+                    <Border Name="FileMask" IsHitTestVisible="False" Background="#121722" Margin="2" CornerRadius="9" Visibility="Collapsed">
+                      <TextBlock Name="ShortPath" TextTrimming="CharacterEllipsis" Margin="9,0" VerticalAlignment="Center"/>
+                    </Border>
+                  </Grid>
+                </DockPanel>
+              </StackPanel>
+              <TextBlock Name="About" TextWrapping="Wrap" Height="56" Margin="0,10,0,4" FontSize="13" Foreground="{StaticResource Soft}"/>
+              <TextBlock Text="Icon" Style="{StaticResource Label}"/>
+              <DockPanel>
+              <Button Name="Picture" DockPanel.Dock="Right" Padding="11,0" Margin="6,0,0,0" ToolTip="Use a local PNG or JPEG as the icon">Image…</Button>
+              <ComboBox Name="IconList">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                      <Grid Width="19" Height="19">
+                        <Path Data="{Binding Value}" Stroke="{DynamicResource Neon}" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                          <Path.RenderTransform><ScaleTransform ScaleX="0.76" ScaleY="0.76"/></Path.RenderTransform>
+                        </Path>
+                      </Grid>
+                      <TextBlock Text="{Binding Key}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              </DockPanel>
+              <TextBlock Text="Colour" Style="{StaticResource Label}"/>
+              <UniformGrid Name="Swatches" Rows="1" Columns="8" Height="34"/>
+            </StackPanel>
+            <Grid VerticalAlignment="Bottom" Height="37">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button Name="Revert">Revert</Button>
+              <Button Name="Save" Grid.Column="2" Background="{DynamicResource Neon}" Foreground="#080E1D" BorderBrush="Transparent" ToolTip="Save this key to the active layout (Ctrl+S)">Apply key</Button>
+            </Grid>
+          </Grid>
+        </Border>
+        <Border Grid.Column="2" Name="Inspector" Visibility="Collapsed" CornerRadius="24" Background="{DynamicResource Pane}" BorderThickness="1" BorderBrush="{DynamicResource PanelRim}" Padding="21,22,21,19">
+          <Grid>
+            <StackPanel>
+              <TextBlock Name="SectionTag" FontFamily="Segoe UI Variable Small, Segoe UI" FontSize="11.5" Foreground="{DynamicResource Neon}" FontWeight="SemiBold" Text="FLUXDECK   /   PAGES"/>
+              <TextBlock Name="SectionName" FontFamily="Segoe UI Variable Display, Segoe UI" Margin="0,8,0,0" FontSize="29" FontWeight="SemiBold" Text="Menu"/>
+              <TextBlock Name="Info" TextWrapping="Wrap" Height="106" LineHeight="20.5" Margin="0,9,0,0" Foreground="#DFE5F0"/>
+              <Border Padding="15,13" Background="#54050A14" CornerRadius="16" Height="143" BorderBrush="#26FFFFFF" BorderThickness="1">
+                <Grid>
+                  <StackPanel Name="GuideBox">
+                    <TextBlock Name="GuideTitle" Foreground="#FAFBFF" FontWeight="SemiBold" FontSize="15"/>
+                    <TextBlock Name="GuideText" TextWrapping="Wrap" LineHeight="18" Margin="0,6,0,0" Foreground="#CBD5E4" FontSize="13"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+              <TextBlock Name="PanelStatus" TextWrapping="Wrap" LineHeight="19" Margin="1,17,0,0" Foreground="{DynamicResource Neon}" FontSize="13" MaxHeight="76"/>
+            </StackPanel>
+            <Grid VerticalAlignment="Bottom" Height="37">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="9"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Button Name="PanelLeft" Padding="4,0">Studio</Button>
+              <Button Name="PanelRight" Grid.Column="2" Padding="4,0" Background="{DynamicResource Neon}" Foreground="#080E1D" BorderBrush="Transparent">Open</Button>
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Grid.Row="2" BorderBrush="#26FFFFFF" BorderThickness="0,1,0,0" Background="#72070B12">
+        <Grid Margin="26,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Name="InfoIcon" FontFamily="Segoe MDL2 Assets" FontSize="15" Text="&#xE946;" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#96A4B8"/>
+            <TextBlock Name="Notice" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" MaxHeight="36" LineHeight="18" MaxWidth="700" Foreground="#BAC4D4" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Name="Customize" Style="{StaticResource TextButton}" Foreground="{DynamicResource Neon}" Padding="9,5" ToolTip="Customize menu, accent and motion speed">Customize</Button>
+            <Border Width="1" Height="16" Background="#32FFFFFF" Margin="9,0"/>
+            <Button Name="Data" Style="{StaticResource TextButton}" Padding="9,5" ToolTip="Open the folder containing your layout and backup">Layout files</Button>
+            <Border Width="1" Height="16" Background="#32FFFFFF" Margin="9,0"/>
+            <Button Name="Exit" Style="{StaticResource TextButton}" Padding="9,5" ToolTip="Disconnect the controller and exit">Quit</Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Viewbox>
+</Window>

@@ -1,0 +1,20 @@
+﻿# FluxDeck 3.0. The 15 entries below define the reset order.
+# Categories appears as Sounds. Use Customize in the editor to change keys.
+# To leave a key empty, replace a line with a single dash.
+Categories
+Discord
+Cast
+Gaming
+Library
+
+Desktop
+Browser
+Favourites
+Studio
+Blender
+
+AI
+Media
+Monitor
+Play
+Tools
