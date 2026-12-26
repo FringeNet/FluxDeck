@@ -1,4 +1,4 @@
-FLUXDECK 3.0.0    /    WINDOWS x64    /    SOOMFON XF-CN001
+FLUXDECK 3.0.1    /    WINDOWS x64    /    SOOMFON XF-CN001
 
 For the controller with 15 keys and three side displays. Requires Windows
 10 or 11 x64 and .NET Framework 4.8 or later. No installer is needed.
@@ -23,8 +23,8 @@ DEFAULT MENU FOR A NEW PROFILE
 06 Desktop     07 Browser     08 Favourites  09 Studio     10 Blender
 11 Assistant   12 Media       13 Monitor     14 Play       15 Tools
 
-Cast plays Mara, Atlas and Pip locally. Sounds has 120 pads, 40 voice
-effects and My files. Read User guide.md before trying the live mixer.
+Cast plays AI-generated lines by Mara, Atlas and Pip locally. Sounds has
+120 pads, 40 voice effects and My files. Read User guide.md before mixing.
 Hiding the window keeps a started mix live. Use Stop mix or Quit.
 
 TO GO BACK
@@ -34,4 +34,9 @@ original folder. It still uses its own profile. Keep extended builds for
 any private models or extra sound banks. See User guide.md for backups,
 optional services, live audio checks and the differences between versions.
 
-Source and offline tests    https://github.com/FringeNet/FluxDeck
+LICENSE AND SOURCE
+
+Copyright (C) 2026 FluxDeck contributors. GPL version 3 only.
+No warranty to the extent permitted by law. Choose License in the
+editor or see LICENSE.txt and NOTICE.txt in this folder.
+Matching source    https://github.com/FringeNet/FluxDeck/releases/tag/v3.0.1

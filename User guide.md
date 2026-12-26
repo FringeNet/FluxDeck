@@ -32,7 +32,7 @@ Use **Layout files** to open `%LOCALAPPDATA%\FluxDeck\Unified`. Quit before copy
 
 | Page | What plays | Destination |
 |---|---|---|
-| **Cast** | Ten lines from Mara, Atlas and Pip. Key 11 picks a random line and 12 stops it. Key 13 opens My files and 14 opens Voice Studio. | Local playback |
+| **Cast** | Ten AI-generated lines from Mara, Atlas and Pip. Key 11 picks a random line and 12 stops it. Key 13 opens My files and 14 opens Voice Studio. | Local playback |
 | **My files** | 01–03 play Knock, Duck and Warp. 04–13 play ten effects. Select **Edit clip** to assign WAV, MP3, WMA or M4A files or restore an effect. Key 14 stops playback. | Local playback |
 | **Sound banks** | 120 pads across twelve banks. Each bank has ten keys. | Local preview or the live mix |
 | **Voice FX** | 40 presets in Originals, Characters, Machines and Cartoons. | Microphone effects in a started mix |
@@ -61,4 +61,4 @@ Hearing a pad in your own headphones only verifies local playback. To check the 
   - Tesla needs Teslemetry with one linked car, cached data and your own TESLEMETRY_TOKEN environment variable. Keep the token out of configuration files. Climate actions require confirmation.
   - Voice Studio needs the local service on port 8088, its audio engine and a VoiceStudioRoot folder containing studio/data/jobs. The built-in Cast works without this service.
 
-Keep connections.json, layouts, voice assignments, snippets, local audio, tokens and backups private. The [source repository](https://github.com/FringeNet/FluxDeck) includes build and offline test instructions.
+Keep connections.json, layouts, voice assignments, snippets, local audio, tokens and backups private. Use **License** in the editor for copyright, source and GPLv3 terms. The [source repository](https://github.com/FringeNet/FluxDeck) includes build and offline test instructions.

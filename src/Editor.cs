@@ -20,7 +20,8 @@ using Path=System.IO.Path;
 
 [assembly: AssemblyTitle("FluxDeck")]
 [assembly: AssemblyProduct("FluxDeck for SOOMFON CN001")]
-[assembly: AssemblyVersion("3.0.0.0")]
+[assembly: AssemblyVersion("3.0.1.0")]
+[assembly: AssemblyCopyright("Copyright (C) 2026 FluxDeck contributors")]
 
 namespace FluxDeck
 {
@@ -32,6 +33,29 @@ namespace FluxDeck
         internal static Window WindowFromResource() {
             using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream("Editor.xaml"))
                 return (Window)XamlReader.Load(src);
+        }
+
+        static string ReadNotice(string name) {
+            using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
+            using(var reader=new StreamReader(src))return reader.ReadToEnd();
+        }
+
+        internal static Window LicenseWindow() {
+            var version=Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+            var view=new Window {Title="FluxDeck   /   License",Width=680,FontSize=14,
+                WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize,
+                SizeToContent=SizeToContent.Height,MaxWidth=SystemParameters.WorkArea.Width};
+            var body=new StackPanel {Margin=new Thickness(22)};
+            DialogStyle.Frame(view,body,"FluxDeck "+version+"   /   GPLv3 only");
+            var copy=new TextBox {IsReadOnly=true,TextWrapping=TextWrapping.Wrap,
+                Text=ReadNotice("NOTICE.txt").TrimEnd()+Environment.NewLine+Environment.NewLine+ReadNotice("LICENSE"),
+                FontFamily=new FontFamily("Consolas"),VerticalScrollBarVisibility=ScrollBarVisibility.Auto,
+                Height=Math.Max(120,Math.Min(420,SystemParameters.WorkArea.Height-220)),
+                Margin=new Thickness(0,14,0,14),Padding=new Thickness(12)};
+            System.Windows.Automation.AutomationProperties.SetName(copy,"Copyright, source and license");
+            body.Children.Add(copy);
+            body.Children.Add(new Button {Content="Close",IsCancel=true,HorizontalAlignment=HorizontalAlignment.Right});
+            return view;
         }
 
         [STAThread] static void Main() {
@@ -133,6 +157,10 @@ namespace FluxDeck
             C<Button>("Choose").Click+=delegate {Browse();};
             C<Button>("Tray").Click+=delegate {if(AllowLeave()) Win.Hide();};
             C<Button>("Exit").Click+=delegate {Win.Close();};
+            C<Button>("License").Click+=delegate {
+                var dialog=Program.LicenseWindow();
+                dialog.Owner=Win;dialog.ShowDialog();
+            };
             C<Button>("Refresh").Click+=delegate {
                 Paint(true);Message(online?"Resending the current layout.":"Waiting for the controller.");
             };

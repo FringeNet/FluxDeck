@@ -15,6 +15,10 @@ FluxDeck-tests-*/
 *.7z
 *.tmp
 *.log
+*.invalid
+swear-jar.txt
+*.dmp
+*.db-*
 *.bak*
 *.user
 *.suo

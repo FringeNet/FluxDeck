@@ -460,6 +460,14 @@ class Verify
         root.Measure(new Size(root.Width,root.Height));
         root.Arrange(new Rect(0,0,root.Width,root.Height));
         Check(!w.IsVisible,"Unexpected visible UI");
+        Check(w.FindName("License") is Button,"License accessible in editor");
+        var license=Program.LicenseWindow();
+        var frame=(StackPanel)((Border)license.Content).Child;
+        var legal=frame.Children.OfType<TextBox>().Single();
+        Check(legal.IsReadOnly && legal.Text.Contains("GPL-3.0-only") && legal.Text.Contains("NO WARRANTY")
+            && legal.Text.Contains("GNU GENERAL PUBLIC LICENSE") && legal.Text.Contains("END OF TERMS AND CONDITIONS"),
+            "Embedded copyright, source and GPL notice");
+        license.Close();
         CheckEditor(w);
         w.Close();
         CustomMenu();
@@ -479,7 +487,7 @@ class Verify
             .Concat(Enumerable.Range(0,120).Select(SoundLibrary.FileName))
             .Concat(Enumerable.Range(0,10).Select(SoundPack.VoiceFile))
             .Concat(Enumerable.Range(0,10).Select(SoundPack.EffectFile)).ToArray();
-        Check(expected.Distinct().Count()==143 && assembly.GetManifestResourceNames().Length==145,"Embedded resource count");
+        Check(expected.Distinct().Count()==143 && assembly.GetManifestResourceNames().Length==147,"Embedded resource count");
         foreach(string name in expected) {
             using(var sound=assembly.GetManifestResourceStream(name)) {
                 Check(sound!=null && sound.Length>4000,"Embedded sound "+name);

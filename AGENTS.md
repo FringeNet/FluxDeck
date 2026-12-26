@@ -1,6 +1,6 @@
 # Working on FluxDeck
 
-Keep one shared codebase on `main`. People customize their layouts, files and integrations on their own PCs. Treat a request to change a feature separately from installing or publishing it.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing. Keep one shared codebase on `main`. People customize their layouts, files and integrations on their own PCs. Treat a request to change a feature separately from installing or publishing it.
 
 ## Set up a PC
 
@@ -20,6 +20,6 @@ Keep one shared codebase on `main`. People customize their layouts, files and in
 
 ## Release checklist
 
-Use a new semantic version. Update the assembly version, window title, release script and guides. Build a clean checkout. Confirm the ZIP contains only FluxDeck.exe, Menu.txt, START HERE.txt and User guide.md. Check the SHA-256 file, CI and release notes before tagging. Preserve earlier tags and packages. Share only reviewed source and the matching versioned release.
+Use a new semantic version. Update the assembly version, window title, release script and guides. Build a clean checkout. Confirm the ZIP contains only FluxDeck.exe, Menu.txt, START HERE.txt, User guide.md, LICENSE.txt and NOTICE.txt. Make the matching source available next to the download. Check the SHA-256 file, CI and release notes before tagging. Preserve earlier tags and packages. Share only reviewed source and the matching versioned release.
 
-For public distribution, review all Git history, release files and issue attachments for personal data. Confirm asset provenance and license terms with the project owner. Document any untested hardware or external services. Keep the visibility decision with the owner.
+For public distribution, review all Git history, release files and issue attachments for personal data. Check new assets for GPL-3.0-only compatibility and keep contributor notices intact. Document any untested hardware or external services. Keep the visibility decision with the owner.

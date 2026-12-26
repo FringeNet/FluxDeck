@@ -1,0 +1,43 @@
+FluxDeck
+Copyright (C) 2026 FluxDeck contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+You may use, modify and redistribute FluxDeck under the GNU General Public
+License, version 3 only. FluxDeck comes with NO WARRANTY, to the extent
+permitted by law. See LICENSE in the repository or LICENSE.txt in the
+Windows package for the full terms.
+
+This grant covers the contributors' original code, build scripts, tests,
+documentation, artwork and audio, including the original material in
+FluxDeck 3.0.0. It covers the rights the contributors hold in those works.
+
+Source and build instructions
+
+At https://github.com/FringeNet/FluxDeck/releases choose the release matching
+your copy of FluxDeck. Download its Source code (zip) or source archive.
+The tag is v followed by the app version. The archive includes the editable
+files and the build and test scripts. See README.md and src/README.md.
+
+Media
+
+The Cast voices of Mara, Atlas and Pip are fictional and AI-generated.
+The soundboard includes AI-generated speech and effects. The distributed
+audio files are finished clips. No reusable voice profiles are included.
+The app can also display icons and play files from your own computer.
+The project license does not grant rights to those local files or to
+third-party names and trademarks.
+
+External software
+
+FluxDeck uses Windows and .NET Framework and can interact with separately
+installed applications, services and graphics drivers. Each has its own
+terms. No vendor SDK, driver, runtime, third-party model or NVIDIA
+FrameView adapter binary is included in the Windows package.
+
+The optional NeonFrame.cpp bridge is FluxDeck source. NVIDIA's headers,
+libraries and services are separate. Check the applicable SDK terms and
+GPL compatibility before distributing a combined build. The standard
+build does not compile this bridge.
+
+FluxDeck is an independent project. Product names identify compatible
+hardware and services and do not imply endorsement.

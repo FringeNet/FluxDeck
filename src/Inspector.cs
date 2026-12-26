@@ -82,7 +82,7 @@ namespace FluxDeck
                     guide="Scroll over the deck or use 12 and 13 to browse. Tap 15 to go back or hold for Menu."+(voice.Live?"":" Open Mixer to start voice chat audio.");
                     status=voice.Status;left="Categories";right="Mixer";break;
                 case "Cast":
-                    tag="LOCAL AUDIO";info="Tap 01–10 for a line, 11 for a random line or 12 to stop. These clips stay out of the chat mix.";
+                    tag="AI VOICES";info="Tap 01–10 for a line, 11 for a random line or 12 to stop. These clips stay out of the chat mix.";
                     title="Mara, Atlas and Pip";guide="Select a line here and choose Play. Key 13 opens My files and 14 opens Voice Studio.";
                     status=current<10?SoundPack.VoiceInfo(current):current==10 && lastLine>=0?SoundPack.VoiceInfo(lastLine):selected;
                     left="Back";right=current<10?"Play":selected;break;

@@ -18,7 +18,7 @@ For a quick compile, `.\src\build.ps1 -Destination '..\FluxDeck.next.exe'` write
 - **Sounds** — VoiceDsp.cs implements 40 mic presets. SoundLibrary.cs maps 120 WAVs in Pads. VoiceDeck.cs, VoicePanel.cs and VoiceMixer.cs handle banks and the optional Sonar mix. SoundPack.cs maps ten Cast lines and ten effects. The Fx class in Tools.cs plays these and the three original local sounds. Audio.cs controls Windows device volume and mute. Keep local playback separate from the live mix.
 - **Optional apps** — Connections.cs controls service opt-ins. Assist.cs reviews drafts before sending. BotDeck.cs interacts with the installed Grok Bot app only after a request to load it.
 - **Tests** — test.ps1 builds the test runner with FLUXDECK_TEST. It uses synthetic profiles, offscreen rendering and a fake assistant process. Verify.cs tests UI navigation and data, VoiceLayoutTests.cs checks imports, and CheckAudio.cs covers audio interfaces. Test hardware and actual chat routing separately.
-- **Packaging** — flags.ps1 lists source files and embedded resources. Keep the asset list, Verify.cs, .gitignore and Build-Release.ps1 consistent when adding assets. The three folders Cast, Pads and NeonIcons contain built-in media.
+- **Packaging** — flags.ps1 lists source files and embedded resources. Keep the asset list, Verify.cs, .gitignore and Build-Release.ps1 consistent when adding assets. The three folders Cast, Pads and NeonIcons contain built-in media. LICENSE and NOTICE.txt are embedded for offline viewing and included as separate files in the portable ZIP.
 
 ## Profile compatibility
 

@@ -8,7 +8,7 @@ if ($PSVersionTable.PSEdition -ne 'Desktop') {
     return
 }
 
-$version = '3.0.0'
+$version = '3.0.1'
 $archiveName = "FluxDeck-$version-Windows-x64.zip"
 $outputDir = Join-Path $PSScriptRoot 'out'
 
@@ -24,7 +24,7 @@ function Test-FluxDeckAssembly([string]$Path) {
     # Cross-check the compiler's input list, including exact casing.
     . (Join-Path $PSScriptRoot 'src\flags.ps1')
     $declared = @($resources | ForEach-Object { ($_ -replace '^/resource:', '') -split ',' | Select-Object -Last 1 })
-    $expected = @('Editor.xaml', 'NeonIcons.Halo.gif', 'Knock.wav', 'Duck.wav', 'Warp.wav')
+    $expected = @('LICENSE', 'NOTICE.txt', 'Editor.xaml', 'NeonIcons.Halo.gif', 'Knock.wav', 'Duck.wav', 'Warp.wav')
     foreach ($pad in 1..10) {
         $number = $pad.ToString('00')
         $expected += @("v$number.wav", "f$number.wav", "Cast.V$number.wav", "Cast.E$number.wav")
@@ -78,6 +78,8 @@ try {
     Test-FluxDeckAssembly -Path $exe
     New-FluxDeckZip -Path $zipPath -Files ([ordered]@{
         'FluxDeck.exe' = $exe
+        'LICENSE.txt' = Join-Path $PSScriptRoot 'LICENSE'
+        'NOTICE.txt' = Join-Path $PSScriptRoot 'NOTICE.txt'
         'Menu.txt' = Join-Path $PSScriptRoot 'Menu.txt'
         'START HERE.txt' = Join-Path $PSScriptRoot 'START HERE.txt'
         'User guide.md' = Join-Path $PSScriptRoot 'User guide.md'

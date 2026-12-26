@@ -5,6 +5,7 @@ $units=@('Hid.cs','Controller.cs','Art.cs','Glyphs.cs','Themes.cs','Layout.cs','
     'Circuit.cs','Skyline.cs','Secrets.cs','Fps.cs','Personal.cs',
     'VoiceDsp.cs','VoiceIO.cs','VoiceMixer.cs','VoicePanel.cs','VoiceDeck.cs','BotDeck.cs','SoundLibrary.cs','SoundPack.cs','NeonIcons.cs','Folders.cs','MediaDeck.cs','WidgetSensors.cs','GameStats.cs','WidgetPicker.cs','Widgets.cs','Personalize.cs','AppArtwork.cs')
 $resources=@('/resource:Editor.xaml,Editor.xaml','/resource:Knock.wav','/resource:Duck.wav','/resource:Warp.wav')
+$resources+=@('/resource:..\LICENSE,LICENSE','/resource:..\NOTICE.txt,NOTICE.txt')
 $resources+='/resource:Cast\V01.wav,Cast.V01.wav'
 $resources+='/resource:Cast\V02.wav,Cast.V02.wav'
 $resources+='/resource:Cast\V03.wav,Cast.V03.wav'
