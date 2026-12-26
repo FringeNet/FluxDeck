@@ -4,7 +4,9 @@
 
 A Windows editor and controller for the **SOOMFON XF-CN001**. Turn 15 LCD keys and three side displays into a shortcut deck, a soundboard, a monitor or a home for Pip.
 
-[Download the latest release](https://github.com/FringeNet/FluxDeck/releases/latest) · [User guide](User%20guide.md) · [Source map](src/README.md) · [Contribute](CONTRIBUTING.md) · [Working with Codex](AGENTS.md)
+[Download the latest release](https://github.com/FringeNet/FluxDeck/releases/latest) · [Screenshots](#screenshots) · [User guide](User%20guide.md) · [Source map](src/README.md) · [Contribute](CONTRIBUTING.md) · [Working with Codex](AGENTS.md)
+
+[![FluxDeck’s Liquid Glass menu with 15 keys, three side displays and the page inspector](docs/screenshots/menu.png)](docs/screenshots/menu.png)
 
 ## Try it
 
@@ -26,6 +28,16 @@ FluxDeck 3 brings Classic 2.2 and Neon 2.5 together. Each Windows account gets a
 | Games and utilities | Open Play for Pet and games. Use Tools for Clipboard, Widgets and optional integrations. |
 
 **Cast and My files play locally.** Live chat routing depends on your audio setup. Private models, downloaded sound packs, service credentials and the optional NVIDIA FrameView adapter are excluded. Existing extended builds can have features outside this release.
+
+## Screenshots
+
+These are offline views of FluxDeck 3.0.1 with a sample layout. Select an image to see it at full size.
+
+| Edit Blender shortcuts · Vice Sunset | Browse sound banks · Aurora |
+|:---:|:---:|
+| [![Blender key editor with Scale assigned to the S key and controls for its icon and colour](docs/screenshots/blender.png)](docs/screenshots/blender.png) | [![Sounds page with voice effects, mixer, local files and banks for 120 sound pads](docs/screenshots/sounds.png)](docs/screenshots/sounds.png) |
+| **Play Cast lines · Rose Gold** | **Look after Pip · Wisteria** |
+| [![Cast soundboard with ten lines from Mara, Atlas and Pip and a random line button](docs/screenshots/cast.png)](docs/screenshots/cast.png) | [![Pip on a pixel-art skyline with Feed, Play and Nap keys and food, joy and energy meters](docs/screenshots/pip.png)](docs/screenshots/pip.png) |
 
 ## Build and test
 
